@@ -136,13 +136,5 @@ $('expJson').onclick=()=>download('waypoint-decisions.json',JSON.stringify(load(
 $('expMd').onclick=()=>{ const md=load().map(d=>`## ${d.decision}\n_${new Date(d.at).toLocaleString()}_ ${(d.tags||[]).map(t=>'#'+t).join(' ')}\n\n- **Matters most:** ${d.matters||''}\n- **Options:** ${d.options||''}\n- **Smallest next step:** ${d.step||''}\n- **Wisdom/kindness/courage:** ${d.wisdom||''}\n`).join('\n---\n\n')||'_No decisions yet._'; download('waypoint-decisions.md','# Waypoint decisions\n\n'+md,'text/markdown'); };
 renderStep(); renderFilters(); renderList();
 </script>
-<script
-  src="https://cdn.jsdelivr.net/gh/joshualparris/JoshHub@ebb0d17495c92d3ce09df1fd1bdb5d4c2056914d/public/podcast-launcher-v3.js"
-  data-topics="decision"
-  data-label="🧭 Listen to a different decision podcast"
-  data-launcher-label="🎧 Podcasts"
-  data-quiet-on-input="true"
-  defer
-></script>
 </body>
 </html>
